@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>一般现在时 vs 一般过去时 · 手机练习</title>
+<style>
+  /* 阿拉伯语等从右到左的文字片段：加 class="rtl" 单独排版，中文说明保持从左到右 */
+  .rtl{direction:rtl;unicode-bidi:isolate;text-align:right}
+  :root{
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --ink:#1c2430;
+    --sub:#5f6b7a;
+    --line:#e3e8ef;
+    --blue:#2f6fed;
+    --blue-soft:#eaf0ff;
+    --green:#127a54;
+    --green-soft:#e6f6ef;
+    --red:#c0392b;
+    --red-soft:#fdecea;
+    --amber:#8a5a00;
+    --amber-soft:#fff4d6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    padding-bottom:118px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px}
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,#2f6fed 0%,#2a63d6 100%);
+    color:#fff;
+    padding:14px 0 12px;
+    box-shadow:0 2px 10px rgba(20,40,80,.16);
+  }
+  .top h1{
+    font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:.2px;
+  }
+  .top .goal{
+    font-size:13px;line-height:1.5;margin:0;color:#e8efff;
+  }
+  .top .goal b{color:#fff}
+  .progress{margin-top:10px}
+  .progress .prow{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12.5px;color:#e8efff;margin-bottom:5px;
+  }
+  .progress .prow strong{color:#fff;font-size:13px}
+  .bar{
+    height:7px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;
+  }
+  .bar > i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:#ffffff;transition:width .25s ease;
+  }
+  main{padding-top:14px}
+  .lead{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:11px 14px;font-size:13.5px;color:var(--sub);margin-bottom:12px;
+  }
+  .lead b{color:var(--blue)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 12px;margin-bottom:13px;
+    box-shadow:0 1px 3px rgba(18,30,55,.05);
+    transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  .card.flash{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .badge{
+    background:var(--blue-soft);color:var(--blue);
+    font-size:12.5px;font-weight:700;
+    padding:3px 9px;border-radius:99px;white-space:nowrap;
+  }
+  .tag{
+    font-size:12px;color:var(--sub);
+    background:#f1f4f9;border-radius:99px;padding:3px 9px;white-space:nowrap;
+  }
+  .stem{font-size:15.5px;margin:0 0 8px;font-weight:600;color:#222c3a}
+  .sent{
+    background:#f7f9fd;border-left:3px solid var(--blue);
+    border-radius:8px;padding:9px 11px;margin:0 0 10px;
+    font-size:15.5px;color:#1e2836;line-height:1.65;
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:10px;width:100%;
+    text-align:left;cursor:pointer;
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;
+    padding:11px 12px;min-height:48px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:15.5px;color:#1e2836;line-height:1.5;
+    transition:border-color .15s,background .15s;
+  }
+  .opt .letter{
+    flex:0 0 24px;height:24px;border-radius:50%;
+    background:#eef1f6;color:#4a5666;
+    font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-family:-apple-system,"PingFang SC",sans-serif;
+  }
+  .opt .otext{flex:1;min-width:0}
+  .opt .mark{font-size:12px;white-space:nowrap;font-family:-apple-system,"PingFang SC",sans-serif}
+  .opt:active{background:#f5f8ff}
+  .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.sel .letter{background:var(--blue);color:#fff}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.correct .letter{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+  .opt.wrong .letter{background:var(--red);color:#fff}
+  .opt.locked{cursor:default}
+  .opt.locked:active{background:inherit}
+  .result{
+    margin-top:10px;font-size:13.5px;color:var(--sub);
+    display:flex;flex-wrap:wrap;gap:6px 14px;
+    border-top:1px dashed var(--line);padding-top:9px;
+  }
+  .result span b{color:var(--ink)}
+  .explain{
+    margin-top:8px;background:#fbfcfe;border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font-size:14px;color:#33404f;
+  }
+  .explain h4{
+    margin:0 0 6px;font-size:13.5px;color:var(--green);font-weight:700;
+  }
+  .explain .basis{margin:0 0 8px;line-height:1.65}
+  .explain ul{margin:0;padding-left:17px}
+  .explain li{margin:0 0 5px;font-size:13.5px;color:#4a5666;line-height:1.6}
+  .explain li:last-child{margin-bottom:0}
+  .explain .bad{color:var(--red);font-weight:700}
+  .hidden{display:none !important}
+  .scorecard{
+    background:linear-gradient(135deg,#123a7a 0%,#2f6fed 100%);
+    color:#fff;border-radius:16px;padding:16px;margin-bottom:13px;
+  }
+  .scorecard .big{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:.5px}
+  .scorecard .big small{font-size:15px;font-weight:600;opacity:.85}
+  .scorecard .desc{font-size:13.5px;opacity:.92;margin-top:4px}
+  .actions{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    backdrop-filter:saturate(180%) blur(6px);
+  }
+  .actions .inner{max-width:680px;margin:0 auto;display:flex;gap:9px}
+  button.btn{
+    flex:1;border:none;border-radius:12px;
+    min-height:48px;padding:0 10px;
+    font-size:15.5px;font-weight:700;font-family:inherit;
+    cursor:pointer;transition:transform .08s,opacity .15s;
+  }
+  button.btn:active{transform:scale(.985)}
+  .btn-main{background:var(--blue);color:#fff}
+  .btn-ghost{background:#eef1f6;color:#2b3646}
+  .btn-warn{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  .toast{
+    position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-140%);
+    background:var(--amber);color:#fff;
+    font-size:13.5px;padding:9px 16px;border-radius:99px;
+    z-index:60;max-width:88vw;text-align:center;line-height:1.45;
+    transition:transform .28s ease;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .foot{
+    text-align:center;font-size:12px;color:#97a1af;
+    padding:6px 0 4px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#11151c;--card:#1a2029;--ink:#e8edf5;--sub:#9aa7b8;--line:#2a323e;
+      --blue-soft:#1d2b4a;--green-soft:#163027;--red-soft:#3a1f1d;--amber-soft:#3a2f14;
+    }
+    .stem{color:#e8edf5}
+    .sent{background:#161c24;color:#dfe6f0;border-left-color:var(--blue)}
+    .opt{background:#1a2029;color:#e8edf5}
+    .opt .letter{background:#2a323e;color:#c6d0de}
+    .explain{background:#161c24;color:#dbe3ee}
+    .explain li{color:#a9b5c6}
+    .tag{background:#242c37;color:#9aa7b8}
+    .actions{background:rgba(20,25,33,.97)}
+    .btn-ghost{background:#2a323e;color:#dfe6f0}
+    .lead{color:#9aa7b8}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>一般现在时 vs 一般过去时</h1>
+    <p class="goal">学习目标：能区分<b>日常习惯</b>（every day）与<b>昨天发生的动作</b>（yesterday），并为句子选出正确的动词形式。</p>
+    <div class="progress">
+      <div class="prow">
+        <span>答题进度</span>
+        <strong><span id="answeredNum">0</span> / <span id="totalNum">5</span></strong>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lead" id="lead">
+    共 <b id="leadCount">5</b> 题，每题 1 分，可整行点击选项；交卷前可随时改选，答案不会提前显示。
+  </div>
+
+  <div class="scorecard hidden" id="scoreCard">
+    <div class="big"><span id="scoreNum">0</span> <small>/ <span id="scoreTotal">5</span></small></div>
+    <div class="desc" id="scoreDesc"></div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <p class="foot">本页离线可用，不登录、不收集任何个人信息</p>
+</main>
+
+<div class="actions">
+  <div class="inner" id="actionBar">
+    <button class="btn btn-main" id="btnSubmit">交卷</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ==================== 题库（5 题，答案索引已逐题核对） ==================== */
+  var QUESTIONS = [
+    {
+      tag: "理解",
+      stem: "哪一句表示“经常发生”的习惯？",
+      options: [
+        "He played football last Friday.",
+        "He plays football last Friday.",
+        "He plays football every Friday.",
+        "He play football every Friday."
+      ],
+      answer: 2,
+      reasons: [
+        "A 用 played 加 last Friday，说的是过去某一天踢了一次球，不是经常做的事。",
+        "B 时态和时间状语冲突：last Friday 是过去时间，动词不能用一般现在时 plays。",
+        "C every Friday 表示每个星期五都这样，是习惯；主语 He 是第三人称单数，动词用 plays。",
+        "D 主语 He 是第三人称单数，一般现在时要加 -s 写成 plays，不能用原形 play。"
+      ]
+    },
+    {
+      tag: "理解",
+      stem: "哪一句的意思是“昨天下午我打扫了房间”？",
+      options: [
+        "I clean my room yesterday afternoon.",
+        "I cleaned my room yesterday afternoon.",
+        "I cleaned my room every afternoon.",
+        "I clean my room every afternoon."
+      ],
+      answer: 1,
+      reasons: [
+        "A 用一般现在时 clean，却搭配 yesterday afternoon，时态和时间状语冲突。",
+        "B yesterday afternoon 指过去某一次的时间，动词要用过去式 cleaned，正好对应“昨天下午打扫了房间”。",
+        "C 语法成立，但 every afternoon 说的是过去每天下午都做，是过去的习惯，不是“昨天下午”这一次。",
+        "D 说的是现在的习惯（每天下午都打扫），与“昨天下午”这一件事不符。"
+      ]
+    },
+    {
+      tag: "情境辨析",
+      stem: "选出最合适的一组词填空。",
+      sentence: "Peter usually ___ to work by bus, but yesterday he ___ a taxi because it was raining.",
+      options: [
+        "goes; takes",
+        "went; took",
+        "went; takes",
+        "goes; took"
+      ],
+      answer: 3,
+      reasons: [
+        "A 第二空 takes 是现在时，和 yesterday 冲突。",
+        "B 第一空 went 是过去式，和 usually（现在的习惯）冲突。",
+        "C 两个空都不合适：usually 要求现在时 goes，而 takes 又和 yesterday 冲突。",
+        "D usually 提示现在的习惯，用 goes；yesterday 提示过去的动作，用 took。"
+      ]
+    },
+    {
+      tag: "情境辨析",
+      stem: "选出最合适的一组词填空。",
+      sentence: "Lily ___ her teeth twice a day, but last night she ___ them only once.",
+      options: [
+        "brushes; brushed",
+        "brushed; brushes",
+        "brushes; brushes",
+        "brushed; brushed"
+      ],
+      answer: 0,
+      reasons: [
+        "A twice a day 表示现在的习惯，用 brushes；last night 指过去，用 brushed。",
+        "B 两空用反了：twice a day 是现在的习惯，该用 brushes；last night 是过去，该用 brushed。",
+        "C 第二空 brushes 是现在时，和 last night 冲突。",
+        "D 第一空 brushed 是过去式，和 twice a day（现在的习惯）冲突。"
+      ]
+    },
+    {
+      tag: "迁移",
+      stem: "换一个新场景：选出最合适的一组词填空。",
+      sentence: "Last summer my family ___ to a small town near the sea. We ___ breakfast in a little shop every morning.",
+      options: [
+        "go; had",
+        "went; have",
+        "went; had",
+        "go; have"
+      ],
+      answer: 2,
+      reasons: [
+        "A 第一空 go 是现在时，和 Last summer 冲突。",
+        "B 第二空 have 是现在时；这里说的是去年夏天的那几个早上，属于过去的习惯，要用 had。",
+        "C Last summer 说明整段经历发生在过去，去那个小镇用 went；去年夏天每天早上吃早饭，用 had。",
+        "D 两空都用现在时，和 Last summer 的过去语境冲突。"
+      ]
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+
+  /* ==================== 状态 ==================== */
+  var round = [];        // 本轮题目在 QUESTIONS 中的下标
+  var picked = {};       // 题目下标 -> 选项下标
+  var submitted = false; // 本轮是否已交卷
+
+  var elQuiz = document.getElementById("quiz");
+  var elSubmit = document.getElementById("btnSubmit");
+  var elActionBar = document.getElementById("actionBar");
+  var elAnswered = document.getElementById("answeredNum");
+  var elTotal = document.getElementById("totalNum");
+  var elBar = document.getElementById("barFill");
+  var elScoreCard = document.getElementById("scoreCard");
+  var elScoreNum = document.getElementById("scoreNum");
+  var elScoreTotal = document.getElementById("scoreTotal");
+  var elScoreDesc = document.getElementById("scoreDesc");
+  var elLeadCount = document.getElementById("leadCount");
+  var elLead = document.getElementById("lead");
+  var elToast = document.getElementById("toast");
+
+  var toastTimer = null;
+  function showToast(msg){
+    elToast.textContent = msg;
+    elToast.classList.add("show");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function(){ elToast.classList.remove("show"); }, 2600);
+  }
+
+  /* ==================== 渲染 ==================== */
+  function render(){
+    elQuiz.innerHTML = "";
+
+    round.forEach(function(qi, pos){
+      var q = QUESTIONS[qi];
+      var card = document.createElement("section");
+      card.className = "card";
+      card.id = "q-" + qi;
+
+      var head = document.createElement("div");
+      head.className = "qhead";
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "第 " + (pos + 1) + " 题";
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = q.tag;
+      head.appendChild(badge);
+      head.appendChild(tag);
+      card.appendChild(head);
+
+      var stem = document.createElement("p");
+      stem.className = "stem";
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      if (q.sentence){
+        var sent = document.createElement("div");
+        sent.className = "sent";
+        sent.textContent = q.sentence;
+        card.appendChild(sent);
+      }
+
+      var opts = document.createElement("div");
+      opts.className = "opts";
+      opts.setAttribute("role", "radiogroup");
+
+      q.options.forEach(function(text, oi){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.setAttribute("data-qi", String(qi));
+        btn.setAttribute("data-oi", String(oi));
+        btn.setAttribute("aria-pressed", "false");
+
+        var letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = LETTERS[oi];
+
+        var otext = document.createElement("span");
+        otext.className = "otext";
+        otext.textContent = text;
+
+        var mark = document.createElement("span");
+        mark.className = "mark";
+
+        btn.appendChild(letter);
+        btn.appendChild(otext);
+        btn.appendChild(mark);
+
+        if (submitted){
+          btn.classList.add("locked");
+          btn.disabled = true;
+          if (oi === q.answer){
+            btn.classList.add("correct");
+            mark.textContent = "正确答案";
+          }
+          if (picked[qi] === oi && oi !== q.answer){
+            btn.classList.add("wrong");
+            mark.textContent = "你的选择";
+          }
+          if (picked[qi] === oi && oi === q.answer){
+            mark.textContent = "你的选择 ✓";
+          }
+        } else {
+          if (picked[qi] === oi){
+            btn.classList.add("sel");
+            btn.setAttribute("aria-pressed", "true");
+          }
+        }
+
+        btn.addEventListener("click", function(){
+          if (submitted) { return; }
+          picked[qi] = oi;
+          render();
+          updateProgress();
+        });
+
+        opts.appendChild(btn);
+      });
+
+      card.appendChild(opts);
+
+      if (submitted){
+        var res = document.createElement("div");
+        res.className = "result";
+        var myPick = (typeof picked[qi] === "number") ? LETTERS[picked[qi]] : "未作答";
+        res.innerHTML = '<span>你的选择：<b>' + myPick + '</b></span>' +
+                        '<span>正确答案：<b>' + LETTERS[q.answer] + '</b></span>' +
+                        '<span>' + (picked[qi] === q.answer ? '<b style="color:var(--green)">答对</b>' : '<b style="color:var(--red)">答错</b>') + '</span>';
+        card.appendChild(res);
+
+        var exp = document.createElement("div");
+        exp.className = "explain";
+        var h = document.createElement("h4");
+        h.textContent = "解析";
+        exp.appendChild(h);
+
+        var basis = document.createElement("p");
+        basis.className = "basis";
+        basis.textContent = "正确依据：" + q.reasons[q.answer];
+        exp.appendChild(basis);
+
+        var ul = document.createElement("ul");
+        q.reasons.forEach(function(rs, oi){
+          if (oi === q.answer) { return; }
+          var li = document.createElement("li");
+          var b = document.createElement("b");
+          b.className = "bad";
+          b.textContent = LETTERS[oi] + " 不合适：";
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(rs.replace(/^[A-D]\s*/, "")));
+          ul.appendChild(li);
+        });
+        exp.appendChild(ul);
+        card.appendChild(exp);
+      }
+
+      elQuiz.appendChild(card);
+    });
+
+    if (submitted){
+      var score = calcScore();
+      elScoreCard.classList.remove("hidden");
+      elScoreNum.textContent = String(score);
+      elScoreTotal.textContent = String(round.length);
+      elScoreDesc.textContent = score === round.length
+        ? "全部答对，日常习惯与昨天发生的动作已经能分清。"
+        : "答对 " + score + " 题，错题可以点“只练错题”再做一轮。";
+    } else {
+      elScoreCard.classList.add("hidden");
+    }
+
+    renderActions();
+    updateProgress();
+  }
+
+  function renderActions(){
+    elActionBar.innerHTML = "";
+    if (!submitted){
+      var b = document.createElement("button");
+      b.className = "btn btn-main";
+      b.id = "btnSubmit";
+      b.textContent = "交卷";
+      b.addEventListener("click", submit);
+      elActionBar.appendChild(b);
+      elSubmit = b;
+      return;
+    }
+
+    var wrongs = getWrongs();
+    if (wrongs.length > 0){
+      var bWrong = document.createElement("button");
+      bWrong.className = "btn btn-warn";
+      bWrong.textContent = "只练错题（" + wrongs.length + " 题）";
+      bWrong.addEventListener("click", function(){ startRound(wrongs, true); });
+      elActionBar.appendChild(bWrong);
+    }
+
+    var bAll = document.createElement("button");
+    bAll.className = "btn btn-main";
+    bAll.textContent = "全部重做";
+    bAll.addEventListener("click", function(){
+      var all = [];
+      for (var i = 0; i < QUESTIONS.length; i++){ all.push(i); }
+      startRound(all, false);
+    });
+    elActionBar.appendChild(bAll);
+  }
+
+  function updateProgress(){
+    var done = 0;
+    round.forEach(function(qi){
+      if (typeof picked[qi] === "number") { done++; }
+    });
+    elAnswered.textContent = String(done);
+    elTotal.textContent = String(round.length);
+    elLeadCount.textContent = String(round.length);
+    elBar.style.width = round.length ? (done / round.length * 100) + "%" : "0%";
+  }
+
+  function calcScore(){
+    var s = 0;
+    round.forEach(function(qi){
+      if (picked[qi] === QUESTIONS[qi].answer) { s++; }
+    });
+    return s;
+  }
+
+  function getWrongs(){
+    return round.filter(function(qi){
+      return picked[qi] !== QUESTIONS[qi].answer;
+    });
+  }
+
+  /* ==================== 交互 ==================== */
+  function submit(){
+    var missing = [];
+    round.forEach(function(qi, pos){
+      if (typeof picked[qi] !== "number") { missing.push(pos + 1); }
+    });
+
+    if (missing.length > 0){
+      showToast("还有第 " + missing.join("、") + " 题没作答，请先完成。");
+      var first = round[missing[0] - 1];
+      var node = document.getElementById("q-" + first);
+      if (node){
+        node.scrollIntoView({ behavior: "smooth", block: "center" });
+        node.classList.add("flash");
+        setTimeout(function(){ node.classList.remove("flash"); }, 1600);
+      }
+      return;
+    }
+
+    submitted = true;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startRound(indices, isRetry){
+    round = indices.slice();
+    picked = {};
+    submitted = false;
+    elLead.innerHTML = isRetry
+      ? '错题重练：本轮 <b id="leadCount">' + round.length + '</b> 题，每题 1 分，本轮得分单独计算。'
+      : '共 <b id="leadCount">' + round.length + '</b> 题，每题 1 分，可整行点击选项；交卷前可随时改选，答案不会提前显示。';
+    elLeadCount = document.getElementById("leadCount");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ==================== 启动 ==================== */
+  var allIdx = [];
+  for (var i = 0; i < QUESTIONS.length; i++){ allIdx.push(i); }
+  round = allIdx;
+  render();
+})();
+</script>
+</body>
+</html>
